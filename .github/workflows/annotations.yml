@@ -34,4 +34,4 @@ jobs:
       - run: node sync.ts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CATEGORY: Annotations
+          CATEGORY: General

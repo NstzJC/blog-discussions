@@ -6,7 +6,7 @@ const [owner, name] = repo.split("/");
 const { origins } = JSON.parse(
   await readFile(new URL("giscus.json", import.meta.url), "utf8"),
 );
-const category = process.env.CATEGORY || "Annotations";
+const category = process.env.CATEGORY || "General";
 
 async function github(path: string, method: string, body?: object) {
   const response = await fetch("https://api.github.com/" + path, {
