@@ -1,0 +1,34 @@
+name: 同步公开批注
+on:
+  discussion:
+    types: [created, edited, deleted, transferred, category_changed, locked, unlocked]
+  discussion_comment:
+    types: [created, edited, deleted]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  discussions: read
+  contents: write
+
+concurrency:
+  group: annotation-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node sync.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CATEGORY: Annotations
